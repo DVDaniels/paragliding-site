@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Flight — Ridgehawk Paragliding Co.</title>
+<meta name="description" content="Book a tandem, sign up for the P2 course, reserve a clinic seat, or send us a question. We respond within one business day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  /* Page-local form styles. Single-purpose, kept here to keep site.css lean. */
+  .form-grid { display: grid; gap: 1.2rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field--wide { grid-column: 1 / -1; }
+  .field label {
+    font-family: var(--sans);
+    font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 700; color: var(--muted);
+  }
+  .field input, .field select, .field textarea {
+    font-family: var(--sans);
+    font-size: 1rem;
+    padding: 0.85rem 0.95rem;
+    border: 1.5px solid var(--rule);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    transition: border-color var(--t-fast);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none;
+    border-color: var(--sun);
+  }
+  .field textarea { min-height: 8rem; resize: vertical; }
+  .book-msg {
+    background: var(--ridge-pale);
+    color: var(--ridge-deep);
+    border-left: 4px solid var(--ridge);
+    padding: 1.1rem 1.3rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body data-page="book">
+
+<a href="#main" class="skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="brand" href="index.html" aria-label="Ridgehawk Paragliding home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 14 C 8 6, 16 4, 24 6 L 30 8 L 24 12 C 18 11, 12 12, 6 16 Z" fill="currentColor"/>
+          <path d="M6 16 L 16 22 L 24 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      Ridgehawk
+      <small>Paragliding · est. 2017</small>
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <a href="index.html"    data-nav="home">Home</a>
+      <a href="tandems.html"  data-nav="tandems">Tandems</a>
+      <a href="lessons.html"  data-nav="lessons">Lessons</a>
+      <a href="advanced.html" data-nav="advanced">Advanced</a>
+      <a href="sites.html"    data-nav="sites">Sites</a>
+      <a href="gear.html"     data-nav="gear">Gear</a>
+      <a href="about.html"    data-nav="about">About</a>
+      <a href="book.html"     data-nav="book" class="nav__cta">Book a Flight</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Book a Flight</span>
+      <h1>One form. One human reading the other end.</h1>
+      <p class="lede">
+        Tell us what you want to fly. We'll respond within one business day with
+        the next two viable dates, weather windows we'd target, and a deposit link.
+        No automated chatbot, no marketing list — Bo or Maren will write you back.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow eyebrow--ridge">Send us a flight request</span>
+          <h2 style="margin-top:.4em">What are you trying to fly?</h2>
+          <p style="color: var(--muted); margin-top:1rem">
+            For tandems and one-day intros, give us two or three Saturdays you can do.
+            For courses, give us a 3–4 week window. We'll match you to a Carolinas-area
+            weather pattern that's likely to deliver.
+          </p>
+
+          <div style="margin-top:2rem">
+            <h4 style="font-family: var(--display); font-size: var(--step-1); font-weight: 600">Or get us directly</h4>
+            <p>
+              <strong>Email:</strong> <a href="mailto:fly@ridgehawkpara.com">fly@ridgehawkpara.com</a><br>
+              <strong>Phone:</strong> (704) 555-0184<br>
+              <strong>Shop:</strong> 1142 Camden Rd, Suite 4, Charlotte NC 28203<br>
+              <strong>Hours:</strong> Tue–Fri 1–7pm · Sat by appointment
+            </p>
+          </div>
+        </div>
+
+        <form data-book-form novalidate>
+          <p class="book-msg" data-book-msg hidden></p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="b-name">Your name</label>
+              <input id="b-name" name="name" type="text" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="b-email">Email</label>
+              <input id="b-email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone (optional)</label>
+              <input id="b-phone" name="phone" type="tel" autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="b-weight">Your weight (lb)</label>
+              <input id="b-weight" name="weight" type="number" min="50" max="280" placeholder="e.g. 175">
+            </div>
+            <div class="field field--wide">
+              <label for="b-want">What you want to fly</label>
+              <select id="b-want" name="want" required>
+                <option value="">Pick one…</option>
+                <option>Discovery Tandem ($275)</option>
+                <option>Thermal Tandem ($395)</option>
+                <option>Gift Certificate</option>
+                <option>Discovery Day · one-day intro ($295)</option>
+                <option>P2 Novice Certification ($2,250)</option>
+                <option>P3 Mentorship · drop-in day ($185)</option>
+                <option>SIV Clinic ($1,250)</option>
+                <option>Thermal Camp · Tater Hill ($745)</option>
+                <option>XC Chase Weekend ($595)</option>
+                <option>Mountain Site Intro · Lookout ($650)</option>
+                <option>Pre-PWC Comp Camp ($1,750)</option>
+                <option>Roldanillo Expedition ($3,950)</option>
+                <option>Scholarship inquiry</option>
+                <option>Something else / not sure yet</option>
+              </select>
+            </div>
+            <div class="field field--wide">
+              <label for="b-when">When you're available</label>
+              <input id="b-when" name="when" type="text" placeholder="e.g. any Sat in April; week of Aug 12; weekends only">
+            </div>
+            <div class="field field--wide">
+              <label for="b-notes">Anything else?</label>
+              <textarea id="b-notes" name="notes" placeholder="Existing rating? Wing you fly? Mobility considerations? Group size?"></textarea>
+            </div>
+            <div class="field field--wide">
+              <button type="submit" class="btn" style="width:auto">Send Flight Request</button>
+              <p style="font-size: 0.78rem; color: var(--muted); margin-top:0.8rem">
+                We respond within one business day. No mailing list, ever.
+              </p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ==================================================== -->
+  <section class="section section--cream" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow eyebrow--ridge">Frequently Asked</span>
+        <h2>The questions every first-timer asks.</h2>
+      </div>
+
+      <div class="cols-2">
+        <div>
+          <details class="faq" open>
+            <summary>Is paragliding scary?</summary>
+            <p>The launch is the most adrenal moment — a few seconds of jogging while the wing inflates overhead. Once you're airborne, the sensation is closer to a slow ski lift than a roller coaster. There is no falling, no diving, no engine noise. Most first-time tandem passengers describe it as "weirdly quiet."</p>
+          </details>
+
+          <details class="faq">
+            <summary>What if the weather is bad on my date?</summary>
+            <p>We reschedule at no charge. We will not fly anyone in marginal conditions. Our flight-day decision is made the morning of, based on launch-site observations and a model run from the latest Tennessee Valley sounding.</p>
+          </details>
+
+          <details class="faq">
+            <summary>How long is a tandem flight?</summary>
+            <p>A typical Henson Gap tandem is 8–25 minutes in the air, depending on conditions. The Thermal Tandem (weather permitting) targets 45–90 minutes. The "ground" portion — sign-in, gear-up, brief, debrief — is about 90 minutes total.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I fly with a GoPro?</summary>
+            <p>Yes, on the strap we provide. No handheld phones in the air. We'll also email you our own chest-cam footage within 48 hours.</p>
+          </details>
+        </div>
+        <div>
+          <details class="faq" open>
+            <summary>How is paragliding different from skydiving?</summary>
+            <p>You take off from a slope, not a plane. The wing is always overhead, not deployed from a pack. Flights are 10 minutes to hours, not 60 seconds. There's no free-fall. Paragliding is much closer to sailing than to skydiving.</p>
+          </details>
+
+          <details class="faq">
+            <summary>How long to become a rated pilot?</summary>
+            <p>Typically 10–14 training days for the USHPA P2 rating. Most students spread that over a season of weekends; a smaller number do an intensive over 12 consecutive days. Total cost is $1,750–$2,500 depending on the school. Ours is $2,250.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Do I need to buy gear before training?</summary>
+            <p>No. School gear is included in your tuition. Don't buy a wing until your instructor recommends it — usually after 30+ flights. Buying too early is one of the most common mistakes in the sport.</p>
+          </details>
+
+          <details class="faq">
+            <summary>Is this regulated by the FAA?</summary>
+            <p>Yes — paragliders fall under FAA Part 103, the ultralight-vehicle rule. There is no FAA pilot license required, but the U.S. Hang Gliding &amp; Paragliding Association (USHPA) self-regulates the sport at a level the FAA accepts. Every site we fly requires a current USHPA rating to sign in.</p>
+          </details>
+
+          <details class="faq">
+            <summary>What's the worst-case scenario, really?</summary>
+            <p>Paragliding is taken seriously because the risks are real. The most common incidents are landing injuries, not in-air failures. Our school carries a clean record under instruction. We will turn down a flight if the air says no.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / FINAL CTA ====================================== -->
+  <section class="section section--dusk">
+    <div class="wrap wrap--narrow" style="text-align:center">
+      <span class="eyebrow eyebrow--paper">Last thing</span>
+      <h2 style="margin-top:.4em">Most people who book a tandem<br>book another one.</h2>
+      <p style="margin-top:1.2rem; color: var(--paper-warm); font-size: var(--step-1)">
+        We've never advertised. The school has grown by word-of-mouth from 2017 onward.
+        If you're reading this, someone you know — probably someone you trust —
+        flew with us once and didn't shut up about it.
+      </p>
+      <p style="margin-top:2rem">
+        <a class="btn" href="#main">Send the request →</a>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 14 C 8 6, 16 4, 24 6 L 30 8 L 24 12 C 18 11, 12 12, 6 16 Z" fill="currentColor"/>
+              <path d="M6 16 L 16 22 L 24 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          Ridgehawk
+          <small>Paragliding · est. 2017</small>
+        </a>
+        <p style="margin-top:1.5rem; max-width:38ch">
+          A USHPA-affiliated paragliding school based in Charlotte, NC, with field
+          operations across the Tennessee Valley and the Carolina Blue Ridge.
+        </p>
+      </div>
+      <div>
+        <h4>Fly with us</h4>
+        <ul>
+          <li><a href="tandems.html">Tandem flights</a></li>
+          <li><a href="lessons.html">P1 → P2 training</a></li>
+          <li><a href="advanced.html">Advanced clinics</a></li>
+          <li><a href="gear.html">Gear &amp; rentals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Know before you go</h4>
+        <ul>
+          <li><a href="sites.html">Flying sites</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="book.html#faq">FAQ</a></li>
+          <li><a href="https://www.ushpa.org/" rel="noopener">USHPA.org ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>
+          1142 Camden Rd, Suite 4<br>
+          Charlotte, NC 28203<br>
+          <a href="mailto:fly@ridgehawkpara.com">fly@ridgehawkpara.com</a><br>
+          (704) 555-0184
+        </p>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Ridgehawk Paragliding Co. · A USHPA member school.</span>
+      <span>Built in Charlotte. Flown everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
